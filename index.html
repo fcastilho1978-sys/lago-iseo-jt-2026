@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e7a46">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Itália 2026 · Josemar, Talita e Yasmin</title>
+<style>
+:root{
+  --verde:#1e7a46; --verde-esc:#155c34; --vermelho:#c0392b; --laranja:#e67e22;
+  --bg:#f3efe8; --card:#ffffff; --ink:#2c2c2c; --ink2:#6b6b6b; --linha:#e6e0d6;
+  --sombra:0 1px 4px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:#d9d4ca; color:var(--ink); font-size:16px; line-height:1.45;
+}
+.phone{
+  max-width:460px; margin:0 auto; min-height:100dvh; background:var(--bg);
+  box-shadow:0 0 30px rgba(0,0,0,.25); position:relative;
+  padding-bottom:calc(64px + env(safe-area-inset-bottom));
+}
+@media (min-width:520px){ .phone{min-height:100vh} }
+
+/* Cabeçalho */
+header.topo{
+  background:linear-gradient(135deg,#155c34,#1e7a46 55%,#27915a);
+  color:#fff; padding:14px 16px 12px; position:sticky; top:0; z-index:20;
+  border-bottom:3px solid var(--vermelho);
+}
+header.topo h1{margin:0; font-size:1.05rem; font-weight:700; letter-spacing:.2px}
+header.topo .sub{font-size:.78rem; opacity:.92; margin-top:2px}
+.bandeira{float:right; font-size:1.2rem; margin-top:2px}
+
+/* Navegação inferior */
+nav.abas{
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+  width:100%; max-width:460px; background:#fff; border-top:1px solid var(--linha);
+  display:flex; z-index:30; padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -2px 10px rgba(0,0,0,.07);
+}
+nav.abas button{
+  flex:1; background:none; border:none; padding:8px 2px 7px; cursor:pointer;
+  font-family:inherit; color:var(--ink2); font-size:.66rem; font-weight:600;
+}
+nav.abas button .ic{display:block; font-size:1.25rem; margin-bottom:1px}
+nav.abas button.ativa{color:var(--verde)}
+nav.abas button.ativa .ic{transform:scale(1.08)}
+
+/* Seções */
+main{padding:12px 12px 8px}
+section.tela{display:none}
+section.tela.ativa{display:block; animation:apar .18s ease}
+@keyframes apar{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+h2.titulo-tela{font-size:1rem; margin:4px 2px 10px; color:var(--verde-esc)}
+
+/* Cartões */
+.cartao{background:var(--card); border-radius:14px; box-shadow:var(--sombra); padding:14px; margin-bottom:12px; border:1px solid var(--linha)}
+.cartao h3{margin:0 0 8px; font-size:.95rem}
+.mini{font-size:.78rem; color:var(--ink2)}
+
+/* Tela Hoje */
+.hero{
+  background:linear-gradient(150deg,#1e7a46,#2c9a5e); color:#fff; border:none;
+  text-align:center; padding:20px 14px;
+}
+.hero .grande{font-size:2.1rem; font-weight:800; margin:4px 0}
+.hero .lbl{font-size:.8rem; opacity:.92}
+.atalhos{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px}
+.atalho{background:#fff; border:1px solid var(--linha); border-radius:12px; padding:12px 10px; text-align:center; cursor:pointer; box-shadow:var(--sombra); font-weight:600; font-size:.8rem; color:var(--ink)}
+.atalho .ic{display:block; font-size:1.5rem; margin-bottom:4px}
+
+/* Roteiro: dia */
+.dia{background:var(--card); border-radius:14px; box-shadow:var(--sombra); margin-bottom:12px; border:1px solid var(--linha); overflow:hidden}
+.dia.hoje-dia{border:2px solid var(--verde); box-shadow:0 0 0 3px rgba(30,122,70,.12)}
+.dia-cab{display:flex; align-items:center; gap:12px; padding:12px 14px; cursor:pointer}
+.data-bloco{
+  background:var(--verde); color:#fff; border-radius:10px; min-width:54px; text-align:center;
+  padding:5px 4px; line-height:1.1; flex-shrink:0;
+}
+.data-bloco .dsem{font-size:.6rem; text-transform:uppercase; opacity:.9; font-weight:700}
+.data-bloco .dnum{font-size:1.3rem; font-weight:800}
+.data-bloco .dmes{font-size:.6rem; text-transform:uppercase; opacity:.9; font-weight:700}
+.dia-cab .tit{flex:1; min-width:0}
+.dia-cab .tit .t1{font-weight:700; font-size:.92rem}
+.dia-cab .tit .t2{font-size:.72rem; color:var(--ink2); margin-top:1px}
+.seta{color:var(--ink2); font-size:.8rem; transition:transform .2s}
+.dia.aberto .seta{transform:rotate(180deg)}
+.dia-corpo{display:none; padding:0 14px 12px; border-top:1px dashed var(--linha)}
+.dia.aberto .dia-corpo{display:block}
+ul.itens{list-style:none; margin:10px 0 0; padding:0}
+ul.itens li{
+  padding:7px 0 7px 18px; position:relative; font-size:.86rem; border-bottom:1px solid #f1ece3;
+}
+ul.itens li:last-child{border-bottom:none}
+ul.itens li::before{content:"•"; color:var(--verde); position:absolute; left:4px; font-weight:800}
+.nota{
+  background:#fdf6e3; border-left:4px solid var(--laranja); border-radius:8px;
+  padding:8px 10px; font-size:.78rem; margin-top:10px; color:#7a5b16;
+}
+.dia-acoes{display:flex; gap:8px; margin-top:12px}
+
+/* Botões */
+.btn{
+  border:none; border-radius:10px; padding:9px 14px; font-family:inherit; font-weight:700;
+  font-size:.8rem; cursor:pointer; background:var(--verde); color:#fff;
+}
+.btn.sec{background:#eee7da; color:var(--ink)}
+.btn.perigo{background:#fdecea; color:var(--vermelho)}
+.btn.mini-btn{padding:6px 10px; font-size:.72rem; border-radius:8px}
+.btn-larga{width:100%; margin-bottom:10px}
+
+/* Edição de dia */
+.edita label{display:block; font-size:.7rem; font-weight:700; color:var(--ink2); margin:10px 0 3px; text-transform:uppercase; letter-spacing:.4px}
+.edita input[type=text], .edita input[type=date], .edita textarea, .edita input[type=time]{
+  width:100%; border:1px solid var(--linha); border-radius:9px; padding:8px 10px;
+  font-family:inherit; font-size:.88rem; background:#fbfaf7; color:var(--ink);
+}
+.edita textarea{resize:vertical; min-height:40px}
+.item-edit{display:flex; gap:6px; align-items:flex-start; margin-bottom:6px}
+.item-edit textarea{flex:1}
+.item-edit .rem{
+  background:#fdecea; color:var(--vermelho); border:none; border-radius:8px; width:34px; height:34px;
+  font-size:1rem; cursor:pointer; flex-shrink:0; margin-top:2px;
+}
+.linha-dupla{display:flex; gap:8px}
+.linha-dupla > div{flex:1}
+
+/* Guia: acordeões */
+details.acc{background:var(--card); border:1px solid var(--linha); border-radius:12px; margin-bottom:10px; box-shadow:var(--sombra); overflow:hidden}
+details.acc summary{
+  list-style:none; cursor:pointer; padding:13px 14px; font-weight:700; font-size:.9rem;
+  display:flex; align-items:center; gap:10px;
+}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary .ic{font-size:1.15rem}
+details.acc summary::after{content:"▾"; margin-left:auto; color:var(--ink2); transition:transform .2s}
+details.acc[open] summary::after{transform:rotate(180deg)}
+.acc-corpo{padding:0 14px 13px; font-size:.85rem; border-top:1px dashed var(--linha)}
+.acc-corpo p{margin:9px 0}
+.acc-corpo ul{margin:8px 0; padding-left:20px}
+.acc-corpo li{margin-bottom:5px}
+.aviso{background:#fdecea; border-left:4px solid var(--vermelho); border-radius:8px; padding:9px 11px; font-size:.8rem; margin:10px 0; color:#7c2d24}
+.dica{background:#eaf6ef; border-left:4px solid var(--verde); border-radius:8px; padding:9px 11px; font-size:.8rem; margin:10px 0; color:#1b5e38}
+table.tab{width:100%; border-collapse:collapse; font-size:.8rem; margin:8px 0}
+table.tab td{padding:6px 4px; border-bottom:1px solid #f1ece3}
+table.tab td:last-child{text-align:right; font-weight:700; white-space:nowrap}
+
+/* Checklists */
+.check{display:flex; align-items:center; gap:10px; padding:8px 2px; border-bottom:1px solid #f1ece3; cursor:pointer; font-size:.86rem}
+.check:last-child{border-bottom:none}
+.check input{width:19px; height:19px; accent-color:var(--verde); flex-shrink:0}
+.check.feito span{text-decoration:line-through; color:var(--ink2)}
+.progresso{font-size:.72rem; color:var(--ink2); margin:2px 0 6px}
+
+/* Frases */
+.busca{
+  width:100%; border:1px solid var(--linha); border-radius:12px; padding:11px 14px;
+  font-family:inherit; font-size:.95rem; margin-bottom:12px; background:#fff;
+}
+.cat-frase{font-size:.78rem; font-weight:800; color:var(--verde-esc); text-transform:uppercase; letter-spacing:.5px; margin:14px 2px 6px}
+.frase{background:#fff; border:1px solid var(--linha); border-radius:10px; padding:9px 12px; margin-bottom:7px; box-shadow:var(--sombra)}
+.frase .it{font-weight:700; font-size:.92rem; color:var(--verde-esc)}
+.frase .pt{font-size:.78rem; color:var(--ink2); margin-top:1px}
+
+/* SOS */
+.sos-grade{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px}
+a.sos-btn{
+  display:block; text-decoration:none; text-align:center; border-radius:14px; padding:14px 8px;
+  font-weight:800; color:#fff; box-shadow:var(--sombra);
+}
+a.sos-btn .num{font-size:1.5rem; display:block}
+a.sos-btn .lbl{font-size:.72rem; font-weight:600; opacity:.95}
+.tel-linha{display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-bottom:1px solid #f1ece3; font-size:.86rem}
+.tel-linha:last-child{border-bottom:none}
+.tel-linha a{color:var(--verde); font-weight:800; text-decoration:none; white-space:nowrap; margin-left:10px}
+
+.rodape{text-align:center; font-size:.7rem; color:var(--ink2); padding:8px 0 16px}
+.tag{display:inline-block; background:#eee7da; border-radius:20px; padding:2px 9px; font-size:.66rem; font-weight:700; color:var(--ink2)}
+.oculto{display:none !important}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header class="topo">
+    <span class="bandeira">🇧🇷✈️🇮🇹</span>
+    <h1>Itália 2026</h1>
+    <div class="sub">Josemar, Talita e Yasmin · 04 a 19 de julho · Iseo, Lombardia</div>
+  </header>
+
+  <main>
+    <section id="tela-hoje" class="tela ativa"></section>
+    <section id="tela-roteiro" class="tela">
+      <h2 class="titulo-tela">🗓️ Roteiro dia a dia <span class="tag">toque no dia para abrir · ✏️ para editar</span></h2>
+      <div id="lista-dias"></div>
+      <button class="btn btn-larga" id="btn-add-dia">＋ Adicionar dia</button>
+      <button class="btn sec btn-larga" id="btn-reset">↺ Restaurar roteiro original</button>
+    </section>
+    <section id="tela-guia" class="tela">
+      <h2 class="titulo-tela">📖 Guia prático</h2>
+      <div id="guia-conteudo"></div>
+    </section>
+    <section id="tela-frases" class="tela">
+      <h2 class="titulo-tela">🗣️ Frases em italiano</h2>
+      <input type="search" id="busca-frase" class="busca" placeholder="🔍 Buscar frase... (ex.: conta, banheiro, trem)">
+      <div id="lista-frases"></div>
+    </section>
+    <section id="tela-sos" class="tela">
+      <h2 class="titulo-tela">🆘 Emergências e contatos</h2>
+      <div id="sos-conteudo"></div>
+    </section>
+  </main>
+
+  <nav class="abas">
+    <button data-tela="hoje" class="ativa"><span class="ic">🏠</span>Hoje</button>
+    <button data-tela="roteiro"><span class="ic">🗓️</span>Roteiro</button>
+    <button data-tela="guia"><span class="ic">📖</span>Guia</button>
+    <button data-tela="frases"><span class="ic">🗣️</span>Frases</button>
+    <button data-tela="sos"><span class="ic">🆘</span>SOS</button>
+  </nav>
+</div>
+<script>
+/* ===================== DADOS DA VIAGEM ===================== */
+const ROTEIRO_PADRAO = [
+ {id:"d0", date:"2026-07-04", icon:"✈️", title:"Embarque no Brasil", items:[
+  "Conferir passaportes, seguro viagem e e-SIM antes de sair de casa.",
+  "Chegar ao aeroporto com 3h de antecedência (voo internacional).",
+  "Voo Brasil → Milão Malpensa (MXP)."
+ ], note:"Levar protetor solar na mala despachada (na Itália é bem mais caro)."},
+ {id:"d1", date:"2026-07-05", icon:"🏖️", title:"Iseo · Chegada", items:[
+  "Chegada na casa dos anfitriões (Via Cavour, 9). Instalação e descanso até as 18h.",
+  "18h: passeio à Spiagetta di Iseo (praia local à beira do lago).",
+  "Jantar leve no centro histórico ou em casa. Dia sem roteiro pesado."
+ ], note:"Após o voo longo do Brasil, o corpo pede descanso. Não programar atividades pela manhã."},
+ {id:"d2", date:"2026-07-06", icon:"🏘️", title:"Iseo · Paratico · Sarnico", items:[
+  "Manhã: Comune di Iseo para a comunicazione di ospitalità (registro dos hóspedes, a cargo dos anfitriões).",
+  "Centro Histórico de Iseo: Piazza Garibaldi, Lungolago, Igreja de Sant'Andrea, mercadinhos.",
+  "Tarde: balsa para Paratico e Sarnico. Orla, sorveterias e restaurantes à beira d'água.",
+  "Retorno a Iseo para jantar."
+ ], note:""},
+ {id:"d3", date:"2026-07-07", icon:"⛴️", title:"Monte Isola + Lovere", items:[
+  "Manhã cedo: balsa de Iseo para Monte Isola ⭐. Explorar a ilha a pé (sem carros), almoço na ilha.",
+  "Tarde: balsa para Lovere. Centro histórico, Pinacoteca Tadini, café à beira do lago.",
+  "Retorno de balsa para Iseo ao final da tarde."
+ ], note:"Verificar horários da Navigazione Lago d'Iseo em navigazionelagoiseo.it"},
+ {id:"d4", date:"2026-07-08", icon:"🏙️", title:"Milão (dia inteiro)", items:[
+  "7h: trem Iseo → Brescia → Milano Centrale (~1h45).",
+  "Duomo di Milano: subir à terrazza panorâmica (ingresso em duomomilano.it).",
+  "Galleria Vittorio Emanuele II · Piazza della Scala · Pinacoteca di Brera.",
+  "Navigli (canais) para almoço e aperitivo.",
+  "~19h: retorno para Iseo."
+ ], note:"Julho em Milão é muito quente: sair cedo, usar metrô e fazer pausas em locais frescos."},
+ {id:"d5", date:"2026-07-09", icon:"🛍️", title:"Dia livre · Compras", items:[
+  "Manhã: descanso e passeio leve pelo lungolago.",
+  "Tarde: Outlet Franciacorta (25 min de Iseo). Gucci, Prada, Armani com descontos.",
+  "Noite: preparar malas para Roma. Dormir cedo, partida na madrugada."
+ ], note:"Horários do outlet em mcarthurglen.com/it/outlets/franciacorta"},
+ {id:"d6", date:"2026-07-10", icon:"🚂", title:"Partida para Roma", items:[
+  "Madrugada: saída de Iseo. Trem Brescia → Roma Termini (Frecciarossa, ~3h).",
+  "Chegada pela manhã: check-in ou depósito de malas no hotel.",
+  "Tarde: Centro Storico a pé. Pantheon, Piazza Navona, Campo de' Fiori.",
+  "Noite: Fontana di Trevi iluminada (jogar a moeda garante o retorno)."
+ ], note:"Hospedagem em Roma (3 noites): Trastevere (atmosfera única), Prati (perto do Vaticano) ou Centro Storico. Julho é alta temporada: reservar com antecedência."},
+ {id:"d7", date:"2026-07-11", icon:"🏛️", title:"Roma · Vaticano", items:[
+  "Manhã cedo (9h): Museus Vaticanos + Capela Sistina (entrar cedo para evitar filas).",
+  "Meio-dia: Basílica de São Pedro (gratuita) + subida à cúpula (paga, vista incrível).",
+  "Tarde: Castel Sant'Angelo · Ponte Sant'Angelo (vista do Tibre).",
+  "Noite: jantar em Prati ou Trastevere."
+ ], note:"RESERVAR OBRIGATORIAMENTE em museivaticani.va. Sem reserva, filas passam de 3h em julho. Domingo os museus fecham, por isso a visita é no sábado."},
+ {id:"d8", date:"2026-07-12", icon:"🏟️", title:"Roma · Colosseo e Trastevere", items:[
+  "Manhã: Colosseo + Foro Romano + Monte Palatino (ingresso conjunto).",
+  "Tarde: Aventino, o Buraco da Fechadura dos Cavaleiros de Malta · Piazza di Spagna.",
+  "Entardecer: Trastevere. Becos medievais e jantar ao ar livre."
+ ], note:"RESERVAR OBRIGATORIAMENTE em coopculture.it (Colosseo). Esgota com semanas de antecedência em julho."},
+ {id:"d9", date:"2026-07-13", icon:"🚂", title:"Retorno a Iseo + Descanso", items:[
+  "Manhã: último passeio e espresso romano. Check-out.",
+  "Trem Roma Termini → Brescia → Iseo. Chegada à tarde.",
+  "Resto do dia: descanso em casa. Recarregar energias para Verona e Veneza."
+ ], note:""},
+ {id:"d10", date:"2026-07-14", icon:"🏹", title:"Verona", items:[
+  "Trem Iseo → Brescia → Verona (~1h30) ou carro (~1h).",
+  "Arena di Verona: anfiteatro romano do século I.",
+  "Casa di Giulietta · Piazza delle Erbe · Piazza dei Signori · Arche Scaligere.",
+  "Castel San Pietro: a vista panorâmica mais bonita de Verona.",
+  "Retorno para Iseo ao final da tarde."
+ ], note:"Julho é temporada de ópera na Arena. Havendo interesse, reservar em arena.it"},
+ {id:"d11", date:"2026-07-15", icon:"🚤", title:"Veneza · Dia 1", items:[
+  "Trem Iseo → Brescia → Venezia Santa Lucia (~2h).",
+  "Piazza San Marco + Basílica + Palazzo Ducale + Ponte dei Sospiri.",
+  "Canal Grande de vaporetto (linha 1, panorâmica)."
+ ], note:"Taxa de acesso de €5 em dias específicos: verificar em cda.ve.it. Hospedagem (2 noites): Veneza intra muros (€120-280), Mestre (€60-100) ou Padova (€50-80)."},
+ {id:"d12", date:"2026-07-16", icon:"🏝️", title:"Veneza · Dia 2", items:[
+  "Ponte di Rialto + Mercado · Dorsoduro.",
+  "Excursão a Murano (vidro) ou Burano (casas coloridas).",
+  "Pôr do sol na Punta della Dogana."
+ ], note:""},
+ {id:"d13", date:"2026-07-17", icon:"🛶", title:"Veneza · Dia 3 + Retorno", items:[
+  "Passeio de gôndola (~€80-100 por barca, 30 min).",
+  "Compras e últimos passeios.",
+  "Retorno de trem para Iseo."
+ ], note:""},
+ {id:"d14", date:"2026-07-18", icon:"🏰", title:"Brescia", items:[
+  "Trem Iseo → Brescia (~45 min) ou carro (~30 min).",
+  "Castello di Brescia (panorama) · Via dei Musei.",
+  "Brixia, Parco Archeologico (ruínas romanas UNESCO): capitolium, teatro, foro.",
+  "Piazza della Loggia · Piazza Paolo VI (Duomo Vecchio e Duomo Nuovo).",
+  "Sábado à noite: aperitivo e último jantar especial da viagem."
+ ], note:""},
+ {id:"d15", date:"2026-07-19", icon:"✈️", title:"Partida · Retorno ao Brasil", items:[
+  "Último café da manhã italiano em Iseo.",
+  "Rota: Iseo → Brescia → Milano Malpensa (MXP).",
+  "Chegar ao aeroporto com 3h de antecedência.",
+  "Voo de retorno ao Brasil. Até a próxima, Itália! 🇮🇹"
+ ], note:""}
+];
+
+const CHECK_MALA = [
+ {id:"m1", t:"☀️ Protetor solar fator alto (levar do Brasil!)"},
+ {id:"m2", t:"👗 Roupas leves de algodão"},
+ {id:"m3", t:"🕶️ Óculos de sol e chapéu"},
+ {id:"m4", t:"🧥 Jaqueta leve para as noites"},
+ {id:"m5", t:"👕 Peça fechada para visitar igrejas (ombros e joelhos cobertos)"},
+ {id:"m6", t:"🔌 Adaptador de tomada tipo F/L"},
+ {id:"m7", t:"🥾 Calçado confortável para caminhar"},
+ {id:"m8", t:"💊 Medicamentos de uso contínuo com receita"}
+];
+
+const CHECK_RESERVAS = [
+ {id:"r1", t:"🛡️ Seguro viagem contratado para os três (obrigatório)"},
+ {id:"r2", t:"🎟️ Museus Vaticanos + Capela Sistina (museivaticani.va)"},
+ {id:"r3", t:"🎟️ Colosseo + Foro + Palatino (coopculture.it)"},
+ {id:"r4", t:"🏨 Hotel em Roma, 3 noites (10 a 13 jul)"},
+ {id:"r5", t:"🏨 Hotel em Veneza/Mestre, 2 noites (15 a 17 jul)"},
+ {id:"r6", t:"🚂 Trens de longa distância (trenitalia.com)"},
+ {id:"r7", t:"📱 e-SIM contratado e compatibilidade do celular verificada"},
+ {id:"r8", t:"🇪🇺 Verificar ETIAS no site oficial da UE na semana do embarque"},
+ {id:"r9", t:"🗺️ Baixar mapa offline da região Brescia/Iseo no Google Maps"}
+];
+
+const FRASES = [
+ {cat:"Saudações", lista:[
+  ["Buongiorno","Bom dia (até ~14h)"],["Buona sera","Boa tarde/noite (após ~17h)"],
+  ["Buona notte","Boa noite (despedida)"],["Ciao","Oi / Tchau (informal)"],
+  ["Salve","Olá (neutro, sempre seguro)"],["Arrivederci","Até logo"],
+  ["Come sta? / Come stai?","Como vai? (formal/informal)"],["Bene, grazie!","Bem, obrigado/a!"],
+  ["Per favore","Por favor"],["Grazie / Grazie mille","Obrigado/a / Muito obrigado/a"],
+  ["Prego","De nada / Pode passar"],["Mi scusi","Com licença / Desculpe (formal)"],
+  ["Scusa","Desculpa (informal)"],["Sì / No","Sim / Não"],
+  ["Non capisco","Não entendo"],["Può ripetere?","Pode repetir?"]
+ ]},
+ {cat:"Comunicação básica", lista:[
+  ["Non parlo italiano","Não falo italiano"],["Parla portoghese/inglese?","Fala português/inglês?"],
+  ["Dove è...?","Onde fica...?"],["Quanto costa?","Quanto custa?"],
+  ["Dov'è il bagno?","Onde fica o banheiro?"],["Vorrei un caffè","Quero um café"],
+  ["Vorrei un gelato","Quero um sorvete/gelato"],["Uscita / Entrata","Saída / Entrada"],
+  ["Tirare / Spingere","Puxar / Empurrar"],["Aiuto!","Socorro!"],
+  ["Aperto / Chiuso","Aberto / Fechado"],["È troppo caro","É muito caro"]
+ ]},
+ {cat:"No restaurante", lista:[
+  ["Un tavolo per tre persone","Uma mesa para três pessoas"],["Il menù, per favore","O cardápio, por favor"],
+  ["Posso avere il conto?","Posso pedir a conta?"],["È buonissimo!","Está delicioso!"],
+  ["Acqua naturale / frizzante","Água sem gás / com gás"],["Senza ghiaccio","Sem gelo"],
+  ["Accettate carte?","Aceitam cartão?"],["Per me, prendo...","Para mim, vou querer..."]
+ ]},
+ {cat:"Glúten / celíaco", lista:[
+  ["Sono celiaco/a","Sou celíaco/a"],["Sono allergico/a al glutine","Sou alérgico/a ao glúten"],
+  ["Questo contiene glutine?","Isso contém glúten?"],["Avete opzioni senza glutine?","Têm opções sem glúten?"],
+  ["Senza glutine, per favore","Sem glúten, por favor"]
+ ]},
+ {cat:"Transporte", lista:[
+  ["Dov'è la stazione?","Onde fica a estação?"],["Un biglietto per...","Um bilhete para..."],
+  ["A che ora parte?","A que horas parte?"],["Dove devo scendere?","Onde devo descer?"],
+  ["Fermata","Parada (ônibus/trem)"],["Binario","Plataforma (trem)"],
+  ["Ritardo","Atraso"],["Andata / Andata e ritorno","Só ida / Ida e volta"]
+ ]},
+ {cat:"Emergências e saúde", lista:[
+  ["Chiami un'ambulanza!","Chame uma ambulância!"],["Chiami la polizia!","Chame a polícia!"],
+  ["Mi sono perso/a","Estou perdido/a"],["Ho bisogno di un medico","Preciso de um médico"],
+  ["Ho mal di testa / stomaco","Dor de cabeça / estômago"],["Dov'è la farmacia?","Onde fica a farmácia?"]
+ ]}
+];
+/* ===================== ESTADO E PERSISTÊNCIA ===================== */
+const LS_KEY = "italia2026_app_v1";
+const clone = o => JSON.parse(JSON.stringify(o));
+let state;
+try{
+  state = JSON.parse(localStorage.getItem(LS_KEY)) || null;
+}catch(e){ state = null; }
+if(!state || !Array.isArray(state.days)){
+  state = { days: clone(ROTEIRO_PADRAO), checks:{}, sim:"" };
+}
+state.editing = null;
+function save(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ===================== UTILITÁRIOS ===================== */
+const $ = s => document.querySelector(s);
+const DSEM = ["DOM","SEG","TER","QUA","QUI","SEX","SÁB"];
+const DSEM_L = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const MES = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+const pd = s => new Date(s + "T12:00:00");
+function isoHoje(){
+  if(state.sim) return state.sim;
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function fmtLonga(s){
+  const d = pd(s);
+  return DSEM_L[d.getDay()] + ", " + d.getDate() + " de " + MES[d.getMonth()].toLowerCase() + " de " + d.getFullYear();
+}
+function esc(t){
+  return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function diasOrdenados(){
+  return [...state.days].sort((a,b)=> a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+}
+
+/* ===================== NAVEGAÇÃO ===================== */
+document.querySelectorAll("nav.abas button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("nav.abas button").forEach(x=>x.classList.remove("ativa"));
+    b.classList.add("ativa");
+    document.querySelectorAll("section.tela").forEach(s=>s.classList.remove("ativa"));
+    $("#tela-" + b.dataset.tela).classList.add("ativa");
+    if(b.dataset.tela === "hoje") renderHoje();
+    if(b.dataset.tela === "roteiro") renderRoteiro();
+    window.scrollTo({top:0});
+  });
+});
+
+/* ===================== TELA HOJE ===================== */
+function renderHoje(){
+  const hoje = isoHoje();
+  const dias = diasOrdenados();
+  const ini = dias[0] ? dias[0].date : hoje;
+  const fim = dias[dias.length-1] ? dias[dias.length-1].date : hoje;
+  let html = "";
+
+  if(hoje < ini){
+    const falta = Math.round((pd(ini) - pd(hoje)) / 86400000);
+    const feitas = CHECK_RESERVAS.filter(c=>state.checks[c.id]).length;
+    html += `<div class="cartao hero">
+      <div class="lbl">Contagem regressiva para a Itália 🇮🇹</div>
+      <div class="grande">${falta === 1 ? "Falta 1 dia" : "Faltam " + falta + " dias"}</div>
+      <div class="lbl">Embarque: ${fmtLonga(ini)}</div>
+    </div>`;
+    html += `<div class="cartao"><h3>✅ Pendências pré-viagem</h3>
+      <div class="mini">${feitas} de ${CHECK_RESERVAS.length} itens concluídos. Veja a lista completa na aba <b>Guia</b>.</div></div>`;
+  } else if(hoje > fim){
+    html += `<div class="cartao hero">
+      <div class="grande">Viagem concluída! 🇮🇹❤️</div>
+      <div class="lbl">Esperamos que Josemar, Talita e Yasmin tenham aproveitado cada gelato.</div>
+    </div>`;
+  } else {
+    const idx = dias.findIndex(d=>d.date === hoje);
+    if(idx >= 0){
+      const d = dias[idx];
+      html += `<div class="cartao hero">
+        <div class="lbl">${fmtLonga(hoje)} · Dia ${idx+1} de ${dias.length}</div>
+        <div class="grande">${esc(d.icon)} ${esc(d.title)}</div>
+      </div>`;
+      html += `<div class="cartao"><h3>Programação de hoje</h3>
+        <ul class="itens">${d.items.map(i=>"<li>"+esc(i)+"</li>").join("")}</ul>
+        ${d.note ? '<div class="nota">⚠️ ' + esc(d.note) + '</div>' : ""}</div>`;
+      const am = dias[idx+1];
+      if(am) html += `<div class="cartao"><h3>Amanhã</h3>
+        <div class="mini">${esc(am.icon)} <b>${esc(am.title)}</b> · ${fmtLonga(am.date)}</div></div>`;
+    } else {
+      html += `<div class="cartao hero">
+        <div class="lbl">${fmtLonga(hoje)}</div>
+        <div class="grande">Dia livre 🍃</div>
+        <div class="lbl">Nenhum evento programado para hoje. Veja o roteiro completo.</div>
+      </div>`;
+    }
+  }
+
+  html += `<div class="atalhos">
+    <div class="atalho" data-ir="roteiro"><span class="ic">🗓️</span>Roteiro completo</div>
+    <div class="atalho" data-ir="sos"><span class="ic">🆘</span>Emergências</div>
+    <div class="atalho" data-ir="frases"><span class="ic">🗣️</span>Frases úteis</div>
+    <div class="atalho" data-ir="guia"><span class="ic">📖</span>Guia prático</div>
+  </div>`;
+
+  html += `<div class="cartao"><details>
+    <summary class="mini" style="cursor:pointer; font-weight:700">🧪 Testar o app em outra data (simulação)</summary>
+    <div class="linha-dupla edita" style="margin-top:8px">
+      <div><input type="date" id="sim-data" value="${esc(state.sim)}"></div>
+      <div style="flex:0 0 auto"><button class="btn mini-btn" id="sim-ok">Aplicar</button>
+      <button class="btn sec mini-btn" id="sim-limpa">Hoje real</button></div>
+    </div>
+    <div class="mini" style="margin-top:6px">Use para ver como o app se comporta durante a viagem. Ex.: 08/07/2026.</div>
+  </details></div>`;
+
+  $("#tela-hoje").innerHTML = html;
+
+  document.querySelectorAll(".atalho").forEach(a=>{
+    a.addEventListener("click", ()=> document.querySelector('nav.abas button[data-tela="'+a.dataset.ir+'"]').click());
+  });
+  const so = $("#sim-ok"), sl = $("#sim-limpa");
+  if(so) so.addEventListener("click", ()=>{ state.sim = $("#sim-data").value || ""; save(); renderHoje(); });
+  if(sl) sl.addEventListener("click", ()=>{ state.sim = ""; save(); renderHoje(); });
+}
+
+/* ===================== TELA ROTEIRO ===================== */
+function diaCardHTML(d, i, total, hoje){
+  const dt = pd(d.date);
+  const aberto = d.date === hoje ? " aberto hoje-dia" : "";
+  return `<div class="dia${aberto}" data-id="${d.id}">
+    <div class="dia-cab" data-acao="abrir">
+      <div class="data-bloco"><div class="dsem">${DSEM[dt.getDay()]}</div><div class="dnum">${dt.getDate()}</div><div class="dmes">${MES[dt.getMonth()]}</div></div>
+      <div class="tit"><div class="t1">${esc(d.icon)} ${esc(d.title)}</div><div class="t2">Dia ${i+1} de ${total}${d.date===hoje?" · <b style='color:var(--verde)'>HOJE</b>":""}</div></div>
+      <span class="seta">▾</span>
+    </div>
+    <div class="dia-corpo">
+      <ul class="itens">${d.items.map(x=>"<li>"+esc(x)+"</li>").join("")}</ul>
+      ${d.note ? '<div class="nota">⚠️ ' + esc(d.note) + '</div>' : ""}
+      <div class="dia-acoes"><button class="btn sec mini-btn" data-acao="editar">✏️ Editar este dia</button></div>
+    </div>
+  </div>`;
+}
+function diaEditHTML(d){
+  return `<div class="dia aberto" data-id="${d.id}">
+    <div class="dia-corpo edita" style="border-top:none; padding-top:12px">
+      <div class="linha-dupla">
+        <div><label>Data</label><input type="date" data-campo="date" value="${esc(d.date)}"></div>
+        <div style="flex:0 0 76px"><label>Ícone</label><input type="text" data-campo="icon" value="${esc(d.icon)}" maxlength="4"></div>
+      </div>
+      <label>Título do dia</label>
+      <input type="text" data-campo="title" value="${esc(d.title)}">
+      <label>Atividades</label>
+      ${d.items.map((x,j)=>`<div class="item-edit"><textarea data-item="${j}" rows="2">${esc(x)}</textarea><button class="rem" data-acao="rem-item" data-j="${j}" title="Remover">✕</button></div>`).join("")}
+      <button class="btn sec mini-btn" data-acao="add-item">＋ Adicionar atividade</button>
+      <label>Observação (aviso amarelo)</label>
+      <textarea data-campo="note" rows="2">${esc(d.note)}</textarea>
+      <div class="dia-acoes">
+        <button class="btn" data-acao="concluir">✔ Concluir</button>
+        <button class="btn perigo mini-btn" data-acao="rem-dia">🗑 Remover dia</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderRoteiro(){
+  const hoje = isoHoje();
+  const dias = diasOrdenados();
+  $("#lista-dias").innerHTML = dias.map((d,i)=>
+    state.editing === d.id ? diaEditHTML(d) : diaCardHTML(d, i, dias.length, hoje)
+  ).join("");
+}
+function lerFormDia(card, d){
+  card.querySelectorAll("[data-campo]").forEach(el=>{ d[el.dataset.campo] = el.value; });
+  const itens = [];
+  card.querySelectorAll("[data-item]").forEach(el=>{ if(el.value.trim() !== "") itens.push(el.value.trim()); });
+  d.items = itens;
+  if(!d.date) d.date = isoHoje();
+}
+$("#lista-dias").addEventListener("click", ev=>{
+  const alvo = ev.target.closest("[data-acao]");
+  if(!alvo) return;
+  const card = ev.target.closest(".dia");
+  const id = card.dataset.id;
+  const d = state.days.find(x=>x.id === id);
+  const acao = alvo.dataset.acao;
+
+  if(acao === "abrir"){ card.classList.toggle("aberto"); return; }
+  if(acao === "editar"){ state.editing = id; renderRoteiro(); return; }
+  if(acao === "add-item"){ lerFormDia(card, d); d.items.push("Nova atividade"); save(); renderRoteiro(); return; }
+  if(acao === "rem-item"){
+    lerFormDia(card, d);
+    d.items.splice(Number(alvo.dataset.j), 1);
+    save(); renderRoteiro(); return;
+  }
+  if(acao === "concluir"){ lerFormDia(card, d); state.editing = null; save(); renderRoteiro(); renderHoje(); return; }
+  if(acao === "rem-dia"){
+    if(confirm("Remover este dia do roteiro?")){
+      state.days = state.days.filter(x=>x.id !== id);
+      state.editing = null; save(); renderRoteiro(); renderHoje();
+    }
+    return;
+  }
+});
+$("#btn-add-dia").addEventListener("click", ()=>{
+  const dias = diasOrdenados();
+  let prox = isoHoje();
+  if(dias.length){
+    const ult = pd(dias[dias.length-1].date);
+    ult.setDate(ult.getDate()+1);
+    prox = ult.getFullYear() + "-" + String(ult.getMonth()+1).padStart(2,"0") + "-" + String(ult.getDate()).padStart(2,"0");
+  }
+  const novo = { id:"d" + Date.now(), date:prox, icon:"📌", title:"Novo dia", items:["Nova atividade"], note:"" };
+  state.days.push(novo);
+  state.editing = novo.id;
+  save(); renderRoteiro();
+  const el = document.querySelector('.dia[data-id="'+novo.id+'"]');
+  if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+});
+$("#btn-reset").addEventListener("click", ()=>{
+  if(confirm("Restaurar o roteiro original da cartilha? Todas as edições serão perdidas.")){
+    state.days = clone(ROTEIRO_PADRAO);
+    state.editing = null;
+    save(); renderRoteiro(); renderHoje();
+  }
+});
+
+/* ===================== TELA GUIA ===================== */
+function checklistHTML(lista, grupo){
+  const feitos = lista.filter(c=>state.checks[c.id]).length;
+  return `<div class="progresso" data-prog="${grupo}">${feitos} de ${lista.length} concluídos</div>` +
+    lista.map(c=>`<label class="check${state.checks[c.id]?" feito":""}"><input type="checkbox" data-check="${c.id}" data-grupo="${grupo}"${state.checks[c.id]?" checked":""}><span>${esc(c.t)}</span></label>`).join("");
+}
+function renderGuia(){
+  $("#guia-conteudo").innerHTML = `
+  <details class="acc" open><summary><span class="ic">✅</span>Reservas e pendências pré-viagem</summary>
+    <div class="acc-corpo" id="chk-reservas">${checklistHTML(CHECK_RESERVAS,"reservas")}</div>
+  </details>
+
+  <details class="acc"><summary><span class="ic">🧳</span>Mala: o que levar</summary>
+    <div class="acc-corpo" id="chk-mala">
+      <p class="mini">Julho na Lombardia: <b>28°C a 36°C</b>, com possíveis tempestades rápidas à tarde.</p>
+      ${checklistHTML(CHECK_MALA,"mala")}
+      <div class="aviso">⚠️ Protetor solar é consideravelmente mais caro na Itália. Trazer do Brasil em quantidade suficiente para todo o grupo.</div>
+    </div>
+  </details>
+
+  <details class="acc"><summary><span class="ic">📋</span>Documentação e entrada</summary>
+    <div class="acc-corpo">
+      <p><b>Passaporte:</b> válido para todos, com mínimo de 3 meses de validade após a data de retorno ao Brasil.</p>
+      <p><b>Visto:</b> não necessário. Brasileiros têm isenção para turismo de até 90 dias no Espaço Schengen.</p>
+      <p><b>ETIAS:</b> previsto para o 3.º/4.º trimestre de 2026. Para julho, provavelmente não exigido. Verificar no site oficial da UE na semana anterior à viagem.</p>
+      <p><b>EES (Entry/Exit System):</b> em operação desde outubro de 2025. Biometria e foto coletadas na fronteira para cada adulto. Procedimento rápido.</p>
+    </div>
+  </details>
+
+  <details class="acc"><summary><span class="ic">✈️</span>Chegada e deslocamento</summary>
+    <div class="acc-corpo">
+      <p><b>Aeroporto:</b> Milão Malpensa (MXP).</p>
+      <p><b>Rota até Iseo:</b> Malpensa → <i>Malpensa Express</i> (~50 min) → Milano Centrale → <i>Frecciarossa</i> (~60 min) → Brescia → <i>Trenord</i> (~45 min) → Iseo.</p>
+      <p>Comprar bilhetes com antecedência em <b>trenitalia.com</b> ou <b>trenord.it</b>. Aceita cartão internacional.</p>
+      <div class="dica">🚗 Os anfitriões dispõem de carro para passeios conjuntos. Ainda assim, o trem é excelente alternativa independente.</div>
+    </div>
+  </details>
+
+  <details class="acc"><summary><span class="ic">🏥</span>Saúde e seguro viagem</summary>
+    <div class="acc-corpo">
+      <div class="aviso">🛡️ <b>Seguro viagem obrigatório.</b> Brasileiros não têm cobertura automática pelo sistema de saúde italiano. Contratar com cobertura de hospitalização, cirurgia e repatriação para todos.</div>
+      <p><b>Farmácia (Farmacia):</b> identificada pela cruz verde. Muitos medicamentos comuns são vendidos sem receita.</p>
+      <p><b>Urgências básicas:</b> Ospedale di Iseo, a 5-10 min.</p>
+      <p><b>Casos graves:</b> ASST Spedali Civili di Brescia, aprox. 30 min de carro.</p>
+    </div>
+  </details>
+
+  <details class="acc"><summary><span class="ic">📱</span>Comunicação e apps</summary>
+    <div class="acc-corpo">
+      <p><b>e-SIM contratado.</b> Verificar compatibilidade do celular antes de embarcar. Ativar somente ao chegar na Itália.</p>
+      <p>Wi-Fi disponível na casa dos anfitriões, no aeroporto e em vários bares e cafés.</p>
+      <p><b>Apps para instalar antes de embarcar:</b></p>
+      <ul><li>🗺️ Google Maps (baixar mapa offline de Brescia/Iseo)</li><li>🚂 Trenitalia</li><li>🚉 Trenord</li><li>💬 WhatsApp</li><li>🔤 Google Translate (modo câmera para cardápios e placas)</li><li>🚌 Moovit</li></ul>
+    </div>
+  </details>
+
+  <details class="acc"><summary><span class="ic">🕐</span>Horários e costumes</summary>
+    <div class="acc-corpo">
+      <div class="aviso">⚠️ <b>O comércio local FECHA para o almoço.</b> Planejar compras para antes das 12h30 ou após as 15h30.</div>
+      <table class="tab">
+        <tr><td>Comércio (manhã)</td><td>09h00 - 12h30</td></tr>
+        <tr><td>Comércio (tarde)</td><td>15h30 - 19h30</td></tr>
+        <tr><td>Restaurante (almoço)</td><td>12h00 - 14h30</td></tr>
+        <tr><td>Restaurante (jantar)</td><td>19h30 - 22h30</td></tr>
+        <tr><td>Domingo e feriados</td><td>⛔ maioria fechada</td></tr>
+        <tr><td>Segunda-feira (alguns)</td><td>⛔ folga semanal</td></tr>
+      </table>
+      <p><b>Coperto:</b> taxa de mesa (€1-3/pessoa), habitual nas grandes cidades.</p>
+      <p><b>Gorjeta:</b> não obrigatória. Arredondar a conta ou deixar €1-2 é suficiente.</p>
+      <p><b>Igrejas:</b> ombros e joelhos cobertos, manter silêncio. Entrada gratuita na maioria.</p>
+      <p><b>Fila:</b> respeito rigoroso em todos os ambientes.</p>
+      <p><b>Água da torneira:</b> potável em todo o território. Fontes públicas nas praças têm água fresca e gratuita.</p>
+    </div>
+  </details>
+
+  <details class="acc"><summary><span class="ic">🌾</span>Glúten: atenção aos alimentos</summary>
+    <div class="acc-corpo">
+      <p><b>⚠️ Contém glúten:</b></p>
+      <ul><li>Pane (pão), Pasta (macarrão, lasanha, gnocchi), Pizza</li><li>Cornetto/Brioche, Focaccia, grissini, bruschetta</li><li>Farro (espelta), Birra (cerveja, maioria)</li><li>Tiramisù (biscoito savoiardi), Crostata, cannoli, sfogliatella</li><li>Arancini/Supplì (empanados)</li><li>Cono (casquinha de gelato!)</li></ul>
+      <p><b>✓ Sem glúten (naturalmente):</b></p>
+      <ul><li>Risotto (verificar caldo), Polenta (milho)</li><li>Carnes e peixes grelhados (sem empanado)</li><li>Saladas (verificar molho), frutas frescas</li><li>Gelato em copinho (não no cone)</li><li>Parmigiano Reggiano, Prosciutto di Parma (puro)</li><li>Ovos (uova), vinho e água</li></ul>
+      <div class="dica">🇮🇹 A Itália tem alta consciência sobre doença celíaca. Restaurantes com o símbolo da <b>espiga barrada (AIC)</b> são certificados. Pedir sempre opções <b>"senza glutine"</b>. As frases prontas estão na aba Frases.</div>
+    </div>
+  </details>
+
+  <details class="acc"><summary><span class="ic">🧡</span>Dicas para a Yasmin</summary>
+    <div class="acc-corpo">
+      <ul>
+        <li><b>Gelato:</b> experiência essencial. Provar o máximo de sabores, em copinho (o cone tem glúten).</li>
+        <li><b>Monte Isola ⭐:</b> ilha sem carros. Ótima para explorar de bicicleta e tirar fotos.</li>
+        <li><b>Bergamo Città Alta:</b> uma das cidades medievais mais fotogênicas da Itália.</li>
+        <li><b>Piazza e vida noturna de Iseo:</b> centro animado à noite, ambiente muito seguro.</li>
+        <li><b>Idioma:</b> com o celular e o Google Translate dá para se virar muito bem.</li>
+        <li><b>Proteção solar:</b> reaplicar a cada 2h, especialmente no lago.</li>
+        <li><b>Hidratação:</b> as fontanelle nas praças têm água fresca e potável.</li>
+        <li><b>Segurança:</b> a região é muito segura. Documentos guardados e celular carregado.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acc"><summary><span class="ic">⚠️</span>Golpes nas grandes cidades</summary>
+    <div class="acc-corpo">
+      <div class="aviso">🚨 A Itália é segura, mas Roma e Milão têm golpistas profissionais que miram turistas. Conhecer os golpes é a melhor defesa.</div>
+      <p><b>💚 A Pulseira:</b> amarram uma pulseira no pulso sem permissão (Colosseo, Trevi, Vaticano, Duomo) e exigem pagamento. <i>Recuar e dizer firme "No, grazie". Não estender a mão. Se amarraram, retirar e sair sem pagar.</i></p>
+      <p><b>📋 O Abaixo-Assinado:</b> prancheta para "assinar petição" enquanto cúmplice furta pertences. <i>Ignorar, não parar, nunca assinar nada na rua.</i></p>
+      <p><b>🚇 Pickpocket:</b> metrô de Roma (Linha A, Termini), metrô de Milão, Duomo, trens lotados e filas. Criam aglomerações artificiais e furtam em segundos.</p>
+      <p><b>🛡️ Regras de ouro:</b></p>
+      <ul>
+        <li>Mochila sempre na frente em locais movimentados.</li>
+        <li>Nunca celular ou carteira no bolso traseiro.</li>
+        <li>Não aceitar nada de estranhos: pulseiras, rosas, convites.</li>
+        <li>Não exibir dinheiro, joias ou equipamentos de valor.</li>
+        <li>Em caso de roubo: registrar ocorrência na Questura (necessário para o seguro) e avisar os anfitriões.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="acc"><summary><span class="ic">🗺️</span>O que visitar na região de Iseo</summary>
+    <div class="acc-corpo">
+      <p><b>🚶 A pé:</b> Centro Histórico de Iseo (Piazza Garibaldi, igrejas, cafés) · Lungolago, ideal ao entardecer.</p>
+      <p><b>⛴️ De balsa:</b> Monte Isola ⭐ (maior ilha lacustre da Europa, ~15 min) · Lovere (~50 min) · Paratico e Sarnico.</p>
+      <p><b>🚂 De trem:</b> Brescia (~45 min) · Bergamo Città Alta ⭐ (~90 min, troca em Brescia) · Milão (~90-100 min).</p>
+      <p><b>🚗 De carro (com os anfitriões):</b> Lago di Garda (~1h) · Franciacorta, região vinícola (~20 min).</p>
+    </div>
+  </details>
+
+  <div class="rodape">Guia preparado por Fábio e Adriane · Iseo (BS), Lombardia 🇮🇹</div>`;
+
+  $("#guia-conteudo").addEventListener("change", ev=>{
+    const cb = ev.target.closest("[data-check]");
+    if(!cb) return;
+    state.checks[cb.dataset.check] = cb.checked;
+    save();
+    cb.closest(".check").classList.toggle("feito", cb.checked);
+    const grupo = cb.dataset.grupo;
+    const lista = grupo === "mala" ? CHECK_MALA : CHECK_RESERVAS;
+    const feitos = lista.filter(c=>state.checks[c.id]).length;
+    const prog = document.querySelector('[data-prog="'+grupo+'"]');
+    if(prog) prog.textContent = feitos + " de " + lista.length + " concluídos";
+  });
+}
+
+/* ===================== TELA FRASES ===================== */
+function renderFrases(filtro){
+  const f = (filtro||"").trim().toLowerCase();
+  let html = "";
+  FRASES.forEach(g=>{
+    const itens = g.lista.filter(p => !f || p[0].toLowerCase().includes(f) || p[1].toLowerCase().includes(f));
+    if(!itens.length) return;
+    html += `<div class="cat-frase">${esc(g.cat)}</div>` +
+      itens.map(p=>`<div class="frase"><div class="it">${esc(p[0])}</div><div class="pt">${esc(p[1])}</div></div>`).join("");
+  });
+  $("#lista-frases").innerHTML = html || '<div class="cartao mini">Nenhuma frase encontrada.</div>';
+}
+$("#busca-frase").addEventListener("input", ev=> renderFrases(ev.target.value));
+
+/* ===================== TELA SOS ===================== */
+function renderSOS(){
+  $("#sos-conteudo").innerHTML = `
+  <div class="sos-grade">
+    <a class="sos-btn" style="background:#c0392b" href="tel:112"><span class="num">112</span><span class="lbl">🚨 Emergência Geral</span></a>
+    <a class="sos-btn" style="background:#e67e22" href="tel:118"><span class="num">118</span><span class="lbl">🚑 Ambulância</span></a>
+    <a class="sos-btn" style="background:#b03a2e" href="tel:115"><span class="num">115</span><span class="lbl">🚒 Bombeiros</span></a>
+    <a class="sos-btn" style="background:#2c3e50" href="tel:113"><span class="num">113</span><span class="lbl">👮 Polícia</span></a>
+  </div>
+
+  <div class="cartao">
+    <h3>🏠 Casa dos anfitriões · Família Castilho</h3>
+    <p style="margin:6px 0; font-size:.88rem">Via Cavour, 9 · 25049 Iseo (BS) · Lombardia, Itália</p>
+    <p class="mini" style="margin:0 0 10px">Margem sul do Lago d'Iseo, ~20 km de Brescia e ~80 km de Milão.</p>
+    <a class="btn mini-btn" style="text-decoration:none; display:inline-block" target="_blank" rel="noopener" href="https://maps.google.com/?q=Via+Cavour+9,+25049+Iseo+BS,+Italia">🗺️ Abrir no Google Maps</a>
+  </div>
+
+  <div class="cartao">
+    <h3>📞 Anfitriões</h3>
+    <div class="tel-linha"><span>Fábio</span><a href="tel:+393514860011">+39 351 486 0011</a></div>
+    <div class="tel-linha"><span>Adriane</span><a href="tel:+393514119041">+39 351 411 9041</a></div>
+  </div>
+
+  <div class="cartao">
+    <h3>☎️ Números práticos</h3>
+    <div class="tel-linha"><span>🏥 Hospital de Iseo</span><a href="tel:+390309812111">030 981 2111</a></div>
+    <div class="tel-linha"><span>🏥 Spedali Civili (Brescia)</span><a href="tel:+3903039951">030 3995 1</a></div>
+    <div class="tel-linha"><span>🚂 Trenitalia Informações</span><a href="tel:892021">89 20 21</a></div>
+    <div class="tel-linha"><span>🚗 ACI · Auxílio na estrada</span><a href="tel:803116">803 116</a></div>
+  </div>
+
+  <div class="cartao" style="background:#fdf6e3">
+    <h3>🗣️ Frases de emergência</h3>
+    <div class="frase"><div class="it">Aiuto! Chiami un'ambulanza!</div><div class="pt">Socorro! Chame uma ambulância!</div></div>
+    <div class="frase"><div class="it">Ho bisogno di un medico</div><div class="pt">Preciso de um médico</div></div>
+    <div class="frase"><div class="it">Mi sono perso/a</div><div class="pt">Estou perdido/a</div></div>
+    <p class="mini">Em caso de roubo: registrar ocorrência na Questura mais próxima (necessário para o seguro viagem) e avisar os anfitriões.</p>
+  </div>`;
+}
+
+/* ===================== INICIALIZAÇÃO ===================== */
+renderHoje();
+renderRoteiro();
+renderGuia();
+renderFrases("");
+renderSOS();
+</script>
+</body>
+</html>
